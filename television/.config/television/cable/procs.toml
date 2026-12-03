@@ -11,11 +11,11 @@ output = "{split: :0}"
 [preview]
 command = "ps -p '{split: :0}' -o user,pid,ppid,state,%cpu,%mem,command | fold"
 
+# ctrl-k / ctrl-s / ctrl-c keep their global meanings (move up, cycle sources, quit).
+# Kill, stop, and continue are chosen from the action picker (ctrl-x) instead, so a
+# navigation key can never send a signal by accident.
 [keybindings]
-ctrl-k = "actions:kill"
 f2 = "actions:term"
-ctrl-s = "actions:stop"
-ctrl-c = "actions:cont"
 
 [actions.kill]
 description = "Kill the selected process (SIGKILL)"

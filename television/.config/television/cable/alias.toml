@@ -3,12 +3,9 @@ name = "alias"
 description = "A channel to select from shell aliases"
 
 [source]
-# you may need to adjust the command depending on your shell
-command = "$SHELL -ic 'alias'"
+# Aliases only exist in an interactive shell, so start one once. +m turns off its
+# job control and stdin is detached, so it never takes the terminal away from tv.
+# There is no preview: each entry already shows the full alias definition, and the
+# old preview re-ran an interactive shell on every cursor move, which closed tv.
+command = "$SHELL -i +m -c 'alias' </dev/null 2>/dev/null"
 output = "{split:=:0}"
-
-[preview]
-command = "$SHELL -ic 'alias' | grep -E '^(alias )?{split:=:0}='"
-
-[ui.preview_panel]
-size = 30

@@ -52,6 +52,18 @@ command -v starship >/dev/null 2>&1 && eval "$(starship init zsh)"
 command -v zoxide >/dev/null 2>&1 && eval "$(zoxide init zsh)"
 command -v atuin >/dev/null 2>&1 && eval "$(atuin init zsh)"
 command -v tv >/dev/null 2>&1 && eval "$(tv init zsh)"
+
+# Pick with tv and cd in the current shell (no nested subshell).
+#   tcd [dir]  directories under dir (default: current directory)
+#   trepo      Git repositories under $HOME
+tcd() {
+  local base=${1:-.} dir
+  dir=$(tv dirs "$base") && [[ -n $dir ]] && cd -- "$base/$dir"
+}
+trepo() {
+  local dir
+  dir=$(tv git-repos) && [[ -n $dir ]] && cd -- "$dir"
+}
 command -v mise >/dev/null 2>&1 && eval "$(mise activate zsh)"
 command -v direnv >/dev/null 2>&1 && eval "$(direnv hook zsh)"
 

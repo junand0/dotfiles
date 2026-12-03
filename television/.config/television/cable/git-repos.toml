@@ -15,8 +15,9 @@ display = "{split:/:-1}"
 [preview]
 command = "cd '{}'; git log -n 200 --pretty=medium --all --graph --color"
 
+# Enter prints the repository path so the `trepo` shell function can cd in the
+# current shell. The subshell-based `cd` action stays in the action picker (ctrl-x).
 [keybindings]
-enter = "actions:cd"
 ctrl-e = "actions:edit"
 
 [actions.cd]

@@ -1,0 +1,71 @@
+// Zellij configuration tuned to coexist with Neovim (LazyVim), zsh, and Claude Code.
+//
+// Zellij starts in LOCKED mode: every key goes straight to the program in the
+// focused pane. Press Ctrl g to reach Zellij (NORMAL mode). The tmux-style
+// shortcuts below run once and drop back to LOCKED automatically.
+// See README.md in this directory for the full key list.
+
+keybinds preset="unlock-first" unlock="Ctrl g" {
+    // The preset keeps Alt shortcuts active while locked. Release the ones
+    // that other tools need:
+    //   Alt j / Alt k          LazyVim: move line down / up
+    //   Alt f, Alt arrows      zsh (emacs keymap): word motions
+    // Alt h / Alt l stay bound to jump between side-by-side panes
+    // (e.g. Neovim <-> Claude Code) without unlocking first.
+    locked {
+        unbind "Alt j" "Alt k" "Alt Down" "Alt Up" "Alt Left" "Alt Right"
+        unbind "Alt n" "Alt f" "Alt i" "Alt o" "Alt p" "Alt Shift p"
+        unbind "Alt =" "Alt +" "Alt -" "Alt [" "Alt ]"
+    }
+
+    // tmux-style one-shot actions after Ctrl g. The preset's mode keys
+    // (p pane, t tab, r resize, s scroll, o session, m move) still work.
+    normal {
+        bind "h" { MoveFocus "Left"; SwitchToMode "Locked"; }
+        bind "j" { MoveFocus "Down"; SwitchToMode "Locked"; }
+        bind "k" { MoveFocus "Up"; SwitchToMode "Locked"; }
+        bind "l" { MoveFocus "Right"; SwitchToMode "Locked"; }
+
+        bind "v" { NewPane "Right"; SwitchToMode "Locked"; }
+        bind "-" { NewPane "Down"; SwitchToMode "Locked"; }
+        bind "x" { CloseFocus; SwitchToMode "Locked"; }
+        bind "z" { ToggleFocusFullscreen; SwitchToMode "Locked"; }
+        bind "f" { ToggleFloatingPanes; SwitchToMode "Locked"; }
+
+        bind "c" { NewTab; SwitchToMode "Locked"; }
+        bind "H" { GoToPreviousTab; SwitchToMode "Locked"; }
+        bind "L" { GoToNextTab; SwitchToMode "Locked"; }
+        bind "1" { GoToTab 1; SwitchToMode "Locked"; }
+        bind "2" { GoToTab 2; SwitchToMode "Locked"; }
+        bind "3" { GoToTab 3; SwitchToMode "Locked"; }
+        bind "4" { GoToTab 4; SwitchToMode "Locked"; }
+        bind "5" { GoToTab 5; SwitchToMode "Locked"; }
+        bind "6" { GoToTab 6; SwitchToMode "Locked"; }
+        bind "7" { GoToTab 7; SwitchToMode "Locked"; }
+        bind "8" { GoToTab 8; SwitchToMode "Locked"; }
+        bind "9" { GoToTab 9; SwitchToMode "Locked"; }
+
+        bind "[" { SwitchToMode "Scroll"; }
+        bind "d" { Detach; }
+        bind "w" {
+            LaunchOrFocusPlugin "session-manager" {
+                floating true
+                move_to_focused_tab true
+            };
+            SwitchToMode "Locked"
+        }
+
+        // Ctrl g twice sends a literal Ctrl g to the program in the pane.
+        bind "Ctrl g" { Write 7; SwitchToMode "Locked"; }
+    }
+}
+
+// Match Neovim, Ghostty, and tmux.
+theme "catppuccin-mocha"
+
+// Ctrl g -> s -> e opens the pane's scrollback in Neovim.
+scrollback_editor "nvim"
+
+show_startup_tips false
+show_release_notes false
+show_setup_screen false

@@ -13,9 +13,8 @@ frecency = false
 [preview]
 command = "git show -p --stat --pretty=fuller --color=always '{0|strip_ansi}'"
 
-[keybindings]
-ctrl-o = "actions:checkout"
-ctrl-r = "actions:reset"
+# ctrl-o / ctrl-r keep their global meanings (toggle preview, remote control).
+# Checkout and reset are chosen from the action picker (ctrl-x) instead.
 
 [actions.checkout]
 description = "Checkout the selected reflog entry"

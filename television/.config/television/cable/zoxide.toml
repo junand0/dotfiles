@@ -11,9 +11,10 @@ frecency = false
 [preview]
 command = "eza -la --color=always '{}'"
 
+# ctrl-d keeps its global meaning (preview scroll).
+# Remove is chosen from the action picker (ctrl-x) instead.
 [keybindings]
 enter = "actions:cd"
-ctrl-d = "actions:remove"
 
 [actions.cd]
 description = "Change to the selected directory"

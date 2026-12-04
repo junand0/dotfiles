@@ -12,9 +12,9 @@ command = "git diff HEAD --color=always -- '{}'"
 [ui]
 layout = "portrait"
 
+# ctrl-r / ctrl-s keep their global meanings (remote control, cycle sources).
+# Stage and restore are chosen from the action picker (ctrl-x) instead.
 [keybindings]
-ctrl-s = "actions:stage"
-ctrl-r = "actions:restore"
 ctrl-e = "actions:edit"
 
 [actions.stage]

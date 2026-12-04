@@ -13,10 +13,8 @@ frecency = false
 [preview]
 command = "git show -p --stat --pretty=fuller --color=always '{strip_ansi|split: :1}' | head -n 1000"
 
-[keybindings]
-ctrl-y = "actions:cherry-pick"
-ctrl-r = "actions:revert"
-ctrl-o = "actions:checkout"
+# ctrl-o / ctrl-r / ctrl-y keep their global meanings (toggle preview, remote control, copy entry).
+# Cherry-pick, revert, and checkout are chosen from the action picker (ctrl-x) instead.
 
 [actions.cherry-pick]
 description = "Cherry-pick the selected commit"

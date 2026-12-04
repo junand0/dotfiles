@@ -16,10 +16,10 @@ command = "git stash show -p --color=always '{strip_ansi|split:\\::0}'"
 [ui]
 layout = "portrait"
 
+# ctrl-d / ctrl-p keep their global meanings (preview scroll, move up).
+# Pop and drop are chosen from the action picker (ctrl-x) instead.
 [keybindings]
 enter = "actions:apply"
-ctrl-p = "actions:pop"
-ctrl-d = "actions:drop"
 
 [actions.apply]
 description = "Apply the selected stash"

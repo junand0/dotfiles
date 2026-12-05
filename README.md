@@ -69,8 +69,8 @@ ya pkg install
 ## Install on the server
 
 ```sh
-git clone https://github.com/jae8259/dotfiles-public.git ~/.dotfiles
-cd ~/.dotfiles
+gh repo clone junand0/dotfiles
+cd ./dotfiles
 make dry-run
 make server
 make check

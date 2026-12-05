@@ -4,6 +4,7 @@ return {
     name = "catppuccin",
     opts = {
       flavour = "mocha",
+      transparent_background = true,
       integrations = {
         fzf = true,
         gitsigns = true,
@@ -19,7 +20,9 @@ return {
   {
     "LazyVim/LazyVim",
     opts = {
-      colorscheme = "catppuccin",
+      -- Not plain "catppuccin": Neovim 0.12 ships its own colors/catppuccin.vim,
+      -- which shadows the plugin and ignores the opts above.
+      colorscheme = "catppuccin-mocha",
     },
   },
 }

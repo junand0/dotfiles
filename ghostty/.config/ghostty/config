@@ -1,7 +1,11 @@
-font-size = 19
+font-size = 13
 theme = Catppuccin Mocha
 background-blur-radius = 20
 mouse-hide-while-typing = true
 window-decoration = false
 macos-option-as-alt = true
 shell-integration-features = ssh-env,ssh-terminfo
+background-opacity = 0.9
+# Also apply the opacity to cells with an explicit background (Neovim floats,
+# cursorline, selections) instead of leaving them fully opaque.
+background-opacity-cells = true

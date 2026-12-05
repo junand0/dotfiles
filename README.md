@@ -122,7 +122,9 @@ make unstow-mac
 ## Personal settings
 
 The Git package contains the existing personal Git configuration and the Zsh
-package contains the Git aliases previously sourced by Home Manager.
+package contains the Git aliases previously sourced by Home Manager. When Oh My
+Zsh's `git` plugin is loaded, its aliases are kept and `aliases_git.zsh` is
+skipped.
 Machine-specific shell additions can remain untracked in `~/.zshrc.local`.
 Machine-specific Git identity can be set in the untracked
 `~/.gitconfig.local`, which is included after the shared Git configuration.

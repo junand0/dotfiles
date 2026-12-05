@@ -6,8 +6,11 @@ export VISUAL="${VISUAL:-$EDITOR}"
 export HISTFILE="${HISTFILE:-$HOME/.zsh_history}"
 export HISTSIZE="${HISTSIZE:-10000}"
 export SAVEHIST="${SAVEHIST:-10000}"
-export PATH="$HOME/.local/bin:$HOME/.cargo/bin:$PATH"
-export STARSHIP_CONFIG="${XDG_CONFIG_HOME:-$HOME/.config}/starship.toml"
+# Drop duplicate PATH entries (e.g. ~/.cargo/bin already added by ~/.zshenv).
+# Assign the array form: -U does not dedupe `export PATH=...` string assignments.
+typeset -gU path
+path=("$HOME/.local/bin" "$HOME/.cargo/bin" $path)
+export PATH
 export RIPGREP_CONFIG_PATH="${XDG_CONFIG_HOME:-$HOME/.config}/ripgrep/ripgreprc"
 
 setopt append_history hist_ignore_dups hist_reduce_blanks share_history auto_cd
@@ -15,8 +18,6 @@ bindkey -e
 autoload -Uz compinit
 (( $+functions[compdef] )) || compinit
 
-alias ..='cd ..'
-alias ...='cd ../..'
 alias vim='nvim'
 alias v='nvim'
 
@@ -29,8 +30,12 @@ function y() {
   command rm -f -- "$tmp"
 }
 
-[[ -r "${XDG_CONFIG_HOME:-$HOME/.config}/zsh/aliases_git.zsh" ]] &&
+# Oh My Zsh's git plugin (it defines git_main_branch) brings its own aliases
+# such as gst and gcm; keep those when it is loaded, use these everywhere else.
+if (( ! $+functions[git_main_branch] )) &&
+  [[ -r "${XDG_CONFIG_HOME:-$HOME/.config}/zsh/aliases_git.zsh" ]]; then
   source "${XDG_CONFIG_HOME:-$HOME/.config}/zsh/aliases_git.zsh"
+fi
 
 if command -v eza >/dev/null 2>&1; then
   alias ls='eza --group-directories-first'
@@ -40,7 +45,6 @@ fi
 
 if command -v fd >/dev/null 2>&1; then
   export FZF_DEFAULT_COMMAND='fd --type f --hidden --follow --exclude .git'
-  export FZF_CTRL_T_COMMAND="$FZF_DEFAULT_COMMAND"
 fi
 
 if command -v fzf >/dev/null 2>&1; then
@@ -70,6 +74,9 @@ command -v direnv >/dev/null 2>&1 && eval "$(direnv hook zsh)"
 zsh_plugin_dirs=("${XDG_DATA_HOME:-$HOME/.local/share}/zsh/plugins")
 [[ -n "${CONDA_PREFIX:-}" ]] &&
   zsh_plugin_dirs=("$CONDA_PREFIX/share/zsh/plugins" "${zsh_plugin_dirs[@]}")
+# Homebrew (macOS) installs to $HOMEBREW_PREFIX/share/<plugin>/<plugin>.zsh.
+[[ -n "${HOMEBREW_PREFIX:-}" ]] &&
+  zsh_plugin_dirs+=("$HOMEBREW_PREFIX/share")
 
 for zsh_plugin_dir in "${zsh_plugin_dirs[@]}"; do
   autosuggestions="$zsh_plugin_dir/zsh-autosuggestions/zsh-autosuggestions.zsh"

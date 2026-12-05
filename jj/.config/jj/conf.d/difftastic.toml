@@ -2,3 +2,7 @@
 
 [ui]
 diff-formatter = ["difft", "--color=always", "$left", "$right"]
+
+[user]
+name = "junand0"
+email = "ymcx10@snu.ac.kr"

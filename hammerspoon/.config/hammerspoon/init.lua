@@ -1,0 +1,2 @@
+require("warp")
+require("ghostty")

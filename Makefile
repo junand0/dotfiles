@@ -1,6 +1,6 @@
 STOW := stow --target=$(HOME)
 SERVER_PACKAGES := git zsh tmux zellij nvim starship atuin television rg yazi jj
-MAC_PACKAGES := ghostty
+MAC_PACKAGES := ghostty hammerspoon
 
 .PHONY: server mac dry-run unstow unstow-mac check
 
@@ -9,6 +9,7 @@ server:
 
 mac: server
 	$(STOW) --restow $(MAC_PACKAGES)
+	defaults write org.hammerspoon.Hammerspoon MJConfigFile "~/.config/hammerspoon/init.lua"
 
 dry-run:
 	$(STOW) --no --verbose $(SERVER_PACKAGES)

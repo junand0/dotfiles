@@ -7,9 +7,6 @@ vim.opt.foldmethod = "manual"
 vim.opt.exrc = true
 vim.opt.secure = true
 vim.g.root_spec = { { ".git" }, "lsp", "cwd" }
--- lazyvim.json has install_version 7, so LazyVim would default to fzf-lua.
--- Use the snacks picker (configured in lua/plugins/snacks.lua).
-vim.g.lazyvim_picker = "snacks"
 
 -- Clipboard: this container has no X/Wayland clipboard tool, and LazyVim's
 -- clipboard=unnamedplus stops Nvim from enabling OSC 52 on its own.
@@ -26,3 +23,9 @@ vim.g.clipboard = {
   paste = { ["+"] = paste_unnamed, ["*"] = paste_unnamed },
 }
 vim.opt.clipboard = "unnamedplus"
+
+-- Main picker (<leader><space>, <leader>/, gd, gr, ...): fzf-lua.
+-- Dotfiles are still searched: fzf-lua's file search passes --hidden, and its grep
+-- reads ripgreprc (--hidden). Some LazyVim features (<leader>n, git log) always use
+-- the snacks picker; lua/plugins/snacks.lua keeps that one consistent.
+vim.g.lazyvim_picker = "fzf"

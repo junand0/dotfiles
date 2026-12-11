@@ -1,5 +1,5 @@
 STOW := stow --target=$(HOME)
-SERVER_PACKAGES := git zsh tmux zellij nvim starship atuin television rg yazi jj
+SERVER_PACKAGES := git zsh zellij nvim starship atuin television rg yazi jj lazygit jjui 
 MAC_PACKAGES := ghostty hammerspoon
 
 .PHONY: server mac dry-run unstow unstow-mac check

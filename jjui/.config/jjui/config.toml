@@ -1,0 +1,25 @@
+[[actions]]
+name = "user.restore_from_selected"
+desc = "restore @ from"
+scope = "revisions"
+key = "t"
+lua = """
+local from = context.commit_id()
+if not from then
+  error("no revision selected")
+end
+local short = string.sub(from, 1, 8)
+local answer = choose({
+  title = "jj restore --from " .. short .. "",
+  options = { "restore", "cancel" },
+})
+if answer ~= "restore" then
+  return
+end
+local _, err = jj({ "restore", "--from", from })
+if err then
+  error(err)
+end
+flash("jj restore --from " .. short)
+jjui.builtin.revisions.refresh()
+"""

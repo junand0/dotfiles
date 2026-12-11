@@ -47,12 +47,12 @@ nushell opencode sketchybar skhd ssh wezterm
 Install these through the lab-supported package manager:
 
 ```text
-git stow zsh tmux zellij nvim
+git stow zsh zellij nvim
 fd rg fzf eza zoxide
-atuin starship sesh television yazi
+atuin starship television yazi
 zsh-autosuggestions zsh-syntax-highlighting
-jj difftastic
-mise direnv
+jj Difftastic
+lazygit jjui
 ```
 
 The Television executable is named `tv`. On some Linux distributions, `fd` is
